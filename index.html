@@ -192,7 +192,148 @@ footer{
 
 <footer id="about">
  <div class="logo">♛ LUCIA_X</div>
- <p>ألعابك المفضلة بين يديك</p>
+ <p>ألعابك المفضلة بين يد
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUCIA_X - Gaming Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090710;color:white;font-family:Arial,sans-serif}
+header{background:#140d20;padding:25px 15px;text-align:center;border-bottom:2px solid #873cff}
+.logo{font-size:35px;font-weight:bold;color:#ad70ff}
+header p{
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUCIA_X - Gaming Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090710;color:white;font-family:Arial,sans-serif}
+header{background:#140d20;padding:25px 15px;text-align:center;border-bottom:2px solid #873cff}
+.logo{font-size:35px;font-weight:bold;color:#ad70ff}
+header p{color:#bbb}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:15px}
+nav a,.btn{background:#26143d;color:white;text-decoration:none;padding:11px 16px;border-radius:9px;border:1px solid #8140c9}
+nav a:hover,.btn:hover{background:#8138d5}
+h2{text-align:center;color:#bd8aff;margin-top:30px}
+.search{display:block;width:90%;max-width:500px;margin:20px auto;padding:14px;border:1px solid #8245bd;border-radius:10px;background:#171020;color:white;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;padding:15px;max-width:1100px;margin:auto}
+.card{background:#171020;border:1px solid #39234d;border-radius:13px;overflow:hidden;text-align:center;padding-bottom:17px}
+.card img{width:100%;height:145px;object-fit:cover}
+.card h3{margin:12px 5px;color:#d4b5ff}
+.card p{color:#aaa;font-size:13px}
+.card a{display:inline-block;margin-top:8px}
+footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #39234d;margin-top:35px}
+.empty{text-align:center;color:#aaa;display:none}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">LUCIA_X</div>
+<p>عالم الألعاب بين يديك</p>
+</header>
+
+<nav>
+<a href="#all">الرئيسية</a>
+<a href="#pc">PC</a>
+<a href="#android">Android</a>
+<a href="#iphone">iPhone</a>
+<a href="#psp">PSP</a>
+<a href="#ps1">PS1</a>
+<a href="#ps2">PS2</a>
+</nav>
+
+<input class="search" id="search" placeholder="🔍 ابحث عن لعبة...">
+
+<h2 id="all">🎮 جميع الألعاب</h2>
+<div class="grid" id="games">
+
+<div class="card" data-platform="pc">
+<img src="https://placehold.co/400x250/211333/ffffff?text=GTA+V" alt="GTA V">
+<h3>GTA V</h3><p>PC</p>
+<a class="btn" href="games/gta-v.html">تفاصيل اللعبة</a>
+</div>
+
+<div class="card" data-platform="android">
+<img src="https://placehold.co/400x250/211333/ffffff?text=PUBG+Mobile" alt="PUBG">
+<h3>PUBG Mobile</h3><p>Android</p>
+<a class="btn" href="games/pubg.html">تفاصيل اللعبة</a>
+</div>
+
+<div class="card" data-platform="iphone">
+<img src="https://placehold.co/400x250/211333/ffffff?text=Asphalt+Legends" alt="Asphalt">
+<h3>Asphalt Legends</h3><p>iPhone</p>
+<a class="btn" href="games/asphalt.html">تفاصيل اللعبة</a>
+</div>
+
+<div class="card" data-platform="psp">
+<img src="https://placehold.co/400x250/211333/ffffff?text=God+of+War+PSP" alt="God of War PSP">
+<h3>God of War</h3><p>PSP</p>
+<a class="btn" href="games/god-of-war-psp.html">تفاصيل اللعبة</a>
+</div>
+
+<div class="card" data-platform="ps1">
+<img src="https://placehold.co/400x250/211333/ffffff?text=Crash+Bandicoot" alt="Crash">
+<h3>Crash Bandicoot</h3><p>PS1</p>
+<a class="btn" href="games/crash.html">تفاصيل اللعبة</a>
+</div>
+
+<div class="card" data-platform="ps2">
+<img src="https://placehold.co/400x250/211333/ffffff?text=God+of+War+II" alt="God of War II">
+<h3>God of War II</h3><p>PS2</p>
+<a class="btn" href="games/god-of-war-2.html">تفاصيل اللعبة</a>
+</div>
+
+</div>
+
+<p class="empty" id="empty">لا توجد ألعاب مطابقة للبحث.</p>
+
+<footer>
+<p>LUCIA_X © 2026</p>
+<p>جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.card')];
+const empty = document.getElementById('empty');
+
+function filterGames(){
+ const term = search.value.trim().toLowerCase();
+ let count = 0;
+ cards.forEach(card=>{
+  const match = card.innerText.toLowerCase().includes(term);
+  card.style.display = match ? '' : 'none';
+  if(match) count++;
+ });
+ empty.style.display = count ? 'none' : 'block';
+}
+search.addEventListener('input',filterGames);
+
+document.querySelectorAll('nav a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  const platform=link.getAttribute('href').slice(1);
+  cards.forEach(card=>{
+   card.style.display=(platform==='all'||card.dataset.platform===platform)?'':'none';
+  });
+  search.value='';
+  empty.style.display='none';
+ });
+});
+</script>
+</body>
+</html>
+color:#bbb}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:15px}
+nav a,.btn{background:#26143d;color:white;text-decoration:none;padding:11px 16px;border-radius:9px;border:1px solid #8140c9}
+nav a:hover,.btn:hover{background:#8138d5}
+يك</p>
  <p>© 2026 LUCIA_X</p>
 </footer>
 
@@ -208,4 +349,20 @@ function filterGames(){
 
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUCIA_X - Gaming Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090710;color:white;font-family:Arial,sans-serif}
+header{background:#140d20;padding:25px 15px;text-align:center;border-bottom:2px solid #873cff}
+.logo{font-size:35px;font-weight:bold;color:#ad70ff}
+header p{color:#bbb}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:15px}
+nav a,.btn{background:#26143d;color:white;text-decoration:none;padding:11px 16px;border-radius:9px;border:1px solid #8140c9}
+nav a:hover,.btn:hover{background:#8138d5}
 
